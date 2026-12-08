@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Brújula de Vida | Planificación 5 Años</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>🧭 Mi Brújula de Vida</h1>
+        <p>Diseña tu propósito a 5 años y cumple tus metas paso a paso</p>
+    </header>
+    
+    <div class="backup-bar">
+            <button type="button" class="btn-backup" onclick="exportarBrujula()">💾 Guardar Respaldo</button>
+            <label class="btn-backup">
+                📂 Cargar Respaldo
+                <input type="file" accept=".json" onchange="importarBrujula(event)" hidden>
+            </label>
+    </div>
+
+    <main class="container">
+        <!-- PASO 1: Perfil y Visión -->
+        <section id="perfil-section" class="card">
+            <h2>1. Mi Perfil y Visión Personal</h2>
+            <form id="perfil-form">
+                <div class="grid-2">
+                    <div>
+                        <label for="nombre">Nombre Completo:</label>
+                        <input type="text" id="nombre" placeholder="Ej. Elmore Soto" required>
+                    </div>
+                    <div>
+                        <label for="carrera">Carrera / Enfoque:</label>
+                        <input type="text" id="carrera" placeholder="Ej. Desarrollador de Software" required>
+                    </div>
+                    <div>
+                        <label for="pais">País:</label>
+                        <input type="text" id="pais" placeholder="Ej. Perú" required>
+                    </div>
+                    <div>
+                        <label for="anio-inicio">Año de Inicio:</label>
+                        <input type="number" id="anio-inicio" value="2026" min="2024" max="2040" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vision">Mi Visión (Propósito a 5 años):</label>
+                    <textarea id="vision" rows="3" placeholder="Escribe aquí tu visión personal, familiar y profesional..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Guardar Perfil y Visión</button>
+            </form>
+        </section>
+
+        <!-- PASO 2: Matriz de 5 Áreas Clave -->
+        <section id="brujula-matriz" class="card">
+            <div class="section-header">
+                <h2>2. Mi Brújula a 5 Años (Áreas Clave)</h2>
+                <p class="subtitle">Selecciona un año para redactar tus metas y detallar tu plan de acción.</p>
+            </div>
+
+            <!-- Pestañas dinámicas de los 5 años -->
+            <div id="year-tabs" class="year-tabs"></div>
+
+            <!-- Contenedor donde JavaScript dibujará las 5 áreas -->
+            <div id="areas-container" class="areas-grid"></div>
+        </section>
+                <!-- PASO 3: Planificación e Historial de Pareja / Familia -->
+        <section id="pareja-section" class="card">
+            <div class="section-header-flex">
+                <div>
+                    <h2>3. Nuestra Brújula en Pareja e Historial</h2>
+                    <p class="subtitle">Planifiquen metas juntos y guarden cada logro cumplido en su línea de tiempo.</p>
+                </div>
+                <button type="button" class="btn-secondary" onclick="mostrarRecuerdoAleatorio()">✨ Recordar Logro</button>
+            </div>
+
+            <!-- Caja donde aparece el recuerdo aleatorio -->
+            <div id="recuerdo-destacado" class="memory-banner hidden"></div>
+
+            <!-- Formulario para nueva meta compartida -->
+            <form id="pareja-form" class="couple-form">
+                <div class="grid-3">
+                    <input type="text" id="pareja-titulo" placeholder="Ej. Sellarnos en el Templo / Ahorro hogar" required>
+                    <select id="pareja-categoria">
+                        <option value="Espiritual / Convenios">Espiritual / Convenios</option>
+                        <option value="Hogar y Familia">Hogar y Familia</option>
+                        <option value="Finanzas y Ahorro">Finanzas y Ahorro</option>
+                        <option value="Citas y Recuerdos">Citas y Recuerdos</option>
+                    </select>
+                    <input type="date" id="pareja-fecha">
+                </div>
+                <button type="submit" class="btn-primary">Agregar Plan Compartido</button>
+            </form>
+
+            <div class="couple-columns">
+                <div>
+                    <h3 class="col-title">📌 Planes Activos</h3>
+                    <div id="pareja-pendientes" class="list-stack"></div>
+                </div>
+                <div>
+                    <h3 class="col-title">🏆 Historial de Metas Cumplidas</h3>
+                    <div id="pareja-historial" class="list-stack"></div>
+                </div>
+            </div>
+        </section>
+
+            <!-- PASO 4: Acción Diaria y Rachas -->
+    <section id="habitos-section" class="card">
+            <div class="section-header-flex">
+                <div>
+                    <h2>4. Mi Acción Diaria (Ejecución Hoy)</h2>
+                    <p class="subtitle">Convierte tu plan de 5 años en victorias diarias.</p>
+                </div>
+                <div class="habit-badges">
+                    <span id="racha-contador" class="streak-badge">🔥 Racha: 0 días</span>
+                    <button type="button" class="btn-secondary" onclick="toggleDiaLibre()">🌿 Día Libre de Pantallas</button>
+                </div>
+            </div>
+
+            <div id="descanso-banner" class="rest-banner hidden">
+                <strong>🌿 Modo Descanso Estratégico Activado:</strong> Hoy es tu día libre de pantallas y estudio para renovar tu mente, cuerpo y espíritu. ¡Disfruta a tu familia!
+            </div>
+
+            <form id="habito-form" class="habit-form">
+                <input type="text" id="habito-texto" placeholder="Ej. 25 min calistenia / 30 min escrituras / 15 min typing..." required>
+                <button type="submit" class="btn-primary">Agregar Hábito</button>
+            </form>
+
+            <div id="habitos-lista" class="list-stack"></div>
+    </section>
+    </main>
+
+    <!-- MODAL: "Haz tu Plan Aquí" (Las 7 preguntas oficiales del Excel) -->
+    <div id="plan-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Plan de Acción</h3>
+                <button id="cerrar-modal" class="btn-close">&times;</button>
+            </div>
+            <form id="plan-form">
+                <div class="form-group">
+                    <label>1. ¿Qué haré? (Acción concreta)</label>
+                    <input type="text" id="plan-que" placeholder="Ej. Levantarme a las 5:35 AM y entrenar calistenia">
+                </div>
+                <div class="form-group">
+                    <label>2. ¿Por qué lo hago? (Motivación profunda)</label>
+                    <input type="text" id="plan-porque" placeholder="Ej. Para tener energía física y claridad mental">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>3. ¿Cómo lo haré?</label>
+                        <input type="text" id="plan-como" placeholder="Ej. Rutina en casa sin pantallas">
+                    </div>
+                    <div class="form-group">
+                        <label>4. ¿Cuándo lo haré?</label>
+                        <input type="text" id="plan-cuando" placeholder="Ej. Lunes a sábado 5:35 AM">
+                    </div>
+                    <div class="form-group">
+                        <label>5. ¿Dónde lo haré?</label>
+                        <input type="text" id="plan-donde" placeholder="Ej. En casa / parque local">
+                    </div>
+                    <div class="form-group">
+                        <label>6. ¿Con quién lo haré?</label>
+                        <input type="text" id="plan-conquien" placeholder="Ej. Individual / Con mi pareja">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>7. ¿Cuánto me costará? (Tiempo / Dinero)</label>
+                    <input type="text" id="plan-cuanto" placeholder="Ej. $0 USD / 25 minutos diarios">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelar-modal" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Plan de Acción</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+    <script src="js/app.js"></script>
+    <script src="js/pareja.js"></script>
+    <script src="js/habitos.js"></script>
+
+</body>
+</html>
